@@ -51,7 +51,7 @@
         
         #map { 
             width: 100%; 
-            height: 450px; 
+            height: 480px; 
             border-radius: 16px; 
             border: 1px solid rgba(255, 255, 255, 0.1); 
             background: #141b2e;
@@ -59,13 +59,15 @@
             z-index: 1; 
         }
         
-        .nav-btn { display: inline-block; background-color: var(--accent-blue); color: var(--bg-dark); padding: 12px 24px; text-decoration: none; font-weight: 700; border-radius: 8px; margin-bottom: 30px; transition: transform 0.2s; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+        .nav-btn { display: inline-block; background-color: var(--accent-blue); color: var(--bg-dark); padding: 12px 24px; text-decoration: none; font-weight: 700; border-radius: 8px; transition: transform 0.2s; border: none; cursor: pointer; font-family: inherit; font-size: 15px; }
         .nav-btn:hover { transform: translateY(-2px); }
+        .nav-btn-outline { background-color: transparent; color: var(--accent-blue); border: 1px solid var(--accent-blue); }
         
-        .landmark-card { background: var(--bg-card); padding: 24px; margin-bottom: 20px; border-left: 5px solid rgba(56, 189, 248, 0.3); border-radius: 8px; cursor: pointer; transition: all 0.2s ease; }
+        .landmark-card { background: var(--bg-card); padding: 22px; margin-bottom: 16px; border-left: 5px solid rgba(56, 189, 248, 0.3); border-radius: 8px; cursor: pointer; transition: all 0.2s ease; }
         .landmark-card:hover { border-left-color: var(--accent-blue); background: #243146; transform: scale(1.01); }
-        .landmark-card h4 { margin-top: 0; margin-bottom: 8px; font-size: 18px; }
-        .landmark-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 8px; line-height: 1.5; }
+        .landmark-card h4 { margin-top: 0; margin-bottom: 6px; font-size: 17px; }
+        .landmark-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 6px; line-height: 1.4; }
         
         @media (max-width: 960px) { 
             body { flex-direction: column; } 
@@ -80,50 +82,148 @@
         <h2>ScandiScout</h2>
         <a href="../index.html">← Back Home</a>
         <a href="index.html" style="color: var(--accent-blue);">Denmark Guide</a>
+        <a href="stay.html">→ Denmark Stays</a>
         <a href="prices.html">→ Denmark Prices</a>
     </div>
 
     <div class="main-content">
         <h1>Denmark: Maps &amp; Structures</h1>
-        <p style="color: var(--text-muted); margin-bottom: 30px;">Hover or click on the cards below to pinpoint coordinates on the map.</p>
+        <p style="color: var(--text-muted); margin-bottom: 30px;">Hover or click on any of the 20 regional landmark cards below to instantly trigger map pin focus and popups.</p>
         
-        <a href="prices.html" class="nav-btn">View Denmark Price Directory →</a>
+        <div class="btn-group">
+            <a href="prices.html" class="nav-btn">View Denmark Price Directory →</a>
+            <button onclick="resetOverview()" class="nav-btn nav-btn-outline">Reset Full Country View</button>
+        </div>
 
         <div class="map-section">
-            <h3>Interactive Map Dashboard</h3>
+            <h3>Interactive Map Dashboard (20 Key Locations)</h3>
             <div id="map"></div>
         </div>
 
-        <h3>Famous Architectural Structures</h3>
+        <h3>1. Capital Region &amp; Copenhagen Center</h3>
         
         <div class="landmark-card" onmouseenter="focusMarker(0)" onclick="focusMarker(0)">
             <h4>1. Nyhavn Waterfront Canal 📍</h4>
-            <p><strong>Cultural Significance:</strong> 17th-century heritage commercial port district lined with colorful townhouses.</p>
-            <p><strong>Public Transport Links:</strong> Kongens Nytorv Metro Station.</p>
+            <p><strong>Significance:</strong> 17th-century heritage commercial port district lined with colorful townhouses.</p>
+            <p><strong>Transit:</strong> Kongens Nytorv Metro Station.</p>
         </div>
         
         <div class="landmark-card" onmouseenter="focusMarker(1)" onclick="focusMarker(1)">
             <h4>2. Christiansborg Palace 📍</h4>
-            <p><strong>Cultural Significance:</strong> Government center housing the Danish Parliament and Supreme Court.</p>
-            <p><strong>Public Transport Links:</strong> Gammel Strand Metro Station.</p>
+            <p><strong>Significance:</strong> Seat of the Danish Parliament, Supreme Court, and Royal Reception Rooms.</p>
+            <p><strong>Transit:</strong> Gammel Strand Metro Station.</p>
         </div>
         
         <div class="landmark-card" onmouseenter="focusMarker(2)" onclick="focusMarker(2)">
             <h4>3. The Round Tower (Rundetårn) 📍</h4>
-            <p><strong>Cultural Significance:</strong> 17th-century astronomical observatory featuring a unique helical corridor.</p>
-            <p><strong>Public Transport Links:</strong> Nørreport Station.</p>
+            <p><strong>Significance:</strong> Europe's oldest functioning astronomical observatory built in 1642.</p>
+            <p><strong>Transit:</strong> Nørreport Station.</p>
         </div>
 
         <div class="landmark-card" onmouseenter="focusMarker(3)" onclick="focusMarker(3)">
             <h4>4. Tivoli Gardens Amusement Park 📍</h4>
-            <p><strong>Cultural Significance:</strong> Opened in 1843, one of the world's oldest operating pleasure gardens.</p>
-            <p><strong>Public Transport Links:</strong> Copenhagen Central Station (København H).</p>
+            <p><strong>Significance:</strong> Historic 1843 pleasure gardens and amusement park in central Copenhagen.</p>
+            <p><strong>Transit:</strong> Copenhagen Central Station (København H).</p>
         </div>
 
         <div class="landmark-card" onmouseenter="focusMarker(4)" onclick="focusMarker(4)">
             <h4>5. Amalienborg Palace 📍</h4>
-            <p><strong>Cultural Significance:</strong> Winter residence of the Danish royal family consisting of four identical palaces.</p>
-            <p><strong>Public Transport Links:</strong> Marmorkirken Metro Station.</p>
+            <p><strong>Significance:</strong> Rococo winter residence of the Danish royal family.</p>
+            <p><strong>Transit:</strong> Marmorkirken Metro Station.</p>
+        </div>
+
+        <div class="landmark-card" onmouseenter="focusMarker(5)" onclick="focusMarker(5)">
+            <h4>6. Rosenborg Castle &amp; King's Garden 📍</h4>
+            <p><strong>Significance:</strong> Renaissance summer palace housing the Danish Crown Jewels.</p>
+            <p><strong>Transit:</strong> Nørreport Station.</p>
+        </div>
+
+        <div class="landmark-card" onmouseenter="focusMarker(6)" onclick="focusMarker(6)">
+            <h4>7. The Little Mermaid Statue 📍</h4>
+            <p><strong>Significance:</strong> Iconic bronze sculpture inspired by Hans Christian Andersen’s fairy tale.</p>
+            <p><strong>Transit:</strong> Østerport Station.</p>
+        </div>
+
+        <div class="landmark-card" onmouseenter="focusMarker(7)" onclick="focusMarker(7)">
+            <h4>8. Christianshavn Canals &amp; Church of Our Saviour 📍</h4>
+            <p><strong>Significance:</strong> Maritime neighborhood featuring a baroque church with an external spiral spire.</p>
+            <p><strong>Transit:</strong> Christianshavn Metro Station.</p>
+        </div>
+
+        <h3>2. Greater Copenhagen &amp; North Zealand</h3>
+
+        <div class="landmark-card" onmouseenter="focusMarker(8)" onclick="focusMarker(8)">
+            <h4>9. Kronborg Castle (Helsingør) 📍</h4>
+            <p><strong>Significance:</strong> UNESCO World Heritage Renaissance fortress, setting of Shakespeare's <em>Hamlet</em>.</p>
+            <p><strong>Transit:</strong> DSB Øresundståg to Helsingør Station.</p>
+        </div>
+
+        <div class="landmark-card" onmouseenter="focusMarker(9)" onclick="focusMarker(9)">
+            <h4>10. Frederiksborg Castle (Hillerød) 📍</h4>
+            <p><strong>Significance:</strong> Magnificent Renaissance palace built across three islets in a castle lake, housing the Museum of National History.</p>
+            <p><strong>Transit:</strong> S-train Line A to Hillerød Station.</p>
+        </div>
+
+        <div class="landmark-card" onmouseenter="focusMarker(10)" onclick="focusMarker(10)">
+            <h4>11. Louisiana Museum of Modern Art (Humlebæk) 📍</h4>
+            <p><strong>Significance:</strong> World-class modern art museum nestled directly along the Øresund coast.</p>
+            <p><strong>Transit:</strong> Coastal train to Humlebæk Station.</p>
+        </div>
+
+        <div class="landmark-card" onmouseenter="focusMarker(11)" onclick="focusMarker(11)">
+            <h4>12. Roskilde Viking Ship Museum &amp; Cathedral 📍</h4>
+            <p><strong>Significance:</strong> Historic burial site of Danish monarchs and exhibition of 11th-century longships.</p>
+            <p><strong>Transit:</strong> Direct DSB regional train to Roskilde Station.</p>
+        </div>
+
+        <h3>3. Islands, Funen &amp; Jutland</h3>
+
+        <div class="landmark-card" onmouseenter="focusMarker(12)" onclick="focusMarker(12)">
+            <h4>13. Møns Klint White Chalk Cliffs 📍</h4>
+            <p><strong>Significance:</strong> 120-meter sheer chalk cliffs plunging into the turquoise Baltic Sea.</p>
+            <p><strong>Transit:</strong> Regional rail to Vordingborg + Movia Bus 660R.</p>
+        </div>
+
+        <div class="landmark-card" onmouseenter="focusMarker(13)" onclick="focusMarker(13)">
+            <h4>14. Egeskov Castle (Funen) 📍</h4>
+            <p><strong>Significance:</strong> Europe's best-preserved Renaissance water castle surrounded by historic gardens.</p>
+            <p><strong>Transit:</strong> Regional bus connections from Odense.</p>
+        </div>
+
+        <div class="landmark-card" onmouseenter="focusMarker(14)" onclick="focusMarker(14)">
+            <h4>15. H.C. Andersen’s House (Odense) 📍</h4>
+            <p><strong>Significance:</strong> Architectural museum complex dedicated to Denmark's legendary fairytale author.</p>
+            <p><strong>Transit:</strong> DSB InterCity rail to Odense Station.</p>
+        </div>
+
+        <div class="landmark-card" onmouseenter="focusMarker(15)" onclick="focusMarker(15)">
+            <h4>16. Den Gamle By Open-Air Museum (Aarhus) 📍</h4>
+            <p><strong>Significance:</strong> Living history town museum with authentic historical buildings from across Denmark.</p>
+            <p><strong>Transit:</strong> Aarhus Letbane Light Rail.</p>
+        </div>
+
+        <div class="landmark-card" onmouseenter="focusMarker(16)" onclick="focusMarker(16)">
+            <h4>17. ARoS Aarhus Art Museum 📍</h4>
+            <p><strong>Significance:</strong> Prominent art museum featuring the iconic panoramic rainbow skyway (*Your Rainbow Panorama*).</p>
+            <p><strong>Transit:</strong> Aarhus Central Station (Aarhus H).</p>
+        </div>
+
+        <div class="landmark-card" onmouseenter="focusMarker(17)" onclick="focusMarker(17)">
+            <h4>18. Jelling Viking Monumental Stones 📍</h4>
+            <p><strong>Significance:</strong> UNESCO-listed 10th-century rune stones regarded as Denmark's "birth certificate."</p>
+            <p><strong>Transit:</strong> Regional train to Jelling Station.</p>
+        </div>
+
+        <div class="landmark-card" onmouseenter="focusMarker(18)" onclick="focusMarker(18)">
+            <h4>19. Ribe Medieval Old Town 📍</h4>
+            <p><strong>Significance:</strong> Denmark's oldest surviving town founded in the early 8th century, featuring preserved timber lanes.</p>
+            <p><strong>Transit:</strong> Regional rail to Ribe Station.</p>
+        </div>
+
+        <div class="landmark-card" onmouseenter="focusMarker(19)" onclick="focusMarker(19)">
+            <h4>20. Grenen Sandbar (Skagen) 📍</h4>
+            <p><strong>Significance:</strong> Denmark's northernmost tip where the North Sea (Skagerrak) and Baltic Sea (Kattegat) meet.</p>
+            <p><strong>Transit:</strong> Nordjyske Jernbaner rail to Skagen Station.</p>
         </div>
     </div>
 
@@ -133,7 +233,8 @@
         let markerInstances = [];
 
         try {
-            map = L.map('map').setView([55.680, 12.585], 13);
+            // Initial view centered around Denmark at zoom 7
+            map = L.map('map').setView([56.15, 11.20], 7);
             
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { 
                 attribution: '&copy; OpenStreetMap' 
@@ -142,9 +243,24 @@
             const locations = [
                 { coords: [55.6797, 12.5913], desc: "<b>1. Nyhavn Canal</b><br>Historical port and colored houses." },
                 { coords: [55.6763, 12.5803], desc: "<b>2. Christiansborg Palace</b><br>Seat of Danish Parliament." },
-                { coords: [55.6814, 12.5757], desc: "<b>3. The Round Tower</b><br>Astronomical Observatory." },
-                { coords: [55.6737, 12.5683], desc: "<b>4. Tivoli Gardens</b><br>Historic Amusement Park." },
-                { coords: [55.6841, 12.5931], desc: "<b>5. Amalienborg Palace</b><br>Royal Winter Residence." }
+                { coords: [55.6814, 12.5757], desc: "<b>3. The Round Tower</b><br>17th-Century Observatory." },
+                { coords: [55.6737, 12.5683], desc: "<b>4. Tivoli Gardens</b><br>Historic 1843 Amusement Park." },
+                { coords: [55.6841, 12.5931], desc: "<b>5. Amalienborg Palace</b><br>Royal Winter Residence." },
+                { coords: [55.6858, 12.5773], desc: "<b>6. Rosenborg Castle</b><br>Crown Jewels Museum." },
+                { coords: [55.6929, 12.5993], desc: "<b>7. The Little Mermaid</b><br>Fairytale Bronze Sculpture." },
+                { coords: [55.6710, 12.5925], desc: "<b>8. Christianshavn</b><br>Canals and Spiral Church Spire." },
+                { coords: [56.0391, 12.6216], desc: "<b>9. Kronborg Castle</b><br>UNESCO Hamlet Fortress." },
+                { coords: [55.9328, 12.3013], desc: "<b>10. Frederiksborg Castle</b><br>Renaissance Palace in Hillerød." },
+                { coords: [55.9764, 12.5381], desc: "<b>11. Louisiana Museum</b><br>Coastal Modern Art Museum." },
+                { coords: [55.6508, 12.0804], desc: "<b>12. Roskilde Viking Museum</b><br>Original Viking Longships." },
+                { coords: [54.9647, 12.5516], desc: "<b>13. Møns Klint</b><br>120m White Chalk Cliffs." },
+                { coords: [55.1747, 10.6033], desc: "<b>14. Egeskov Castle</b><br>Preserved Water Castle." },
+                { coords: [55.3983, 10.3886], desc: "<b>15. H.C. Andersen House</b><br>Literary Museum in Odense." },
+                { coords: [56.1588, 10.1912], desc: "<b>16. Den Gamle By</b><br>Open-Air Town Museum." },
+                { coords: [56.1537, 10.2039], desc: "<b>17. ARoS Art Museum</b><br>Rainbow Panorama Skyway." },
+                { coords: [55.6947, 9.4231], desc: "<b>18. Jelling Stones</b><br>UNESCO Viking Rune Stones." },
+                { coords: [55.3283, 8.7614], desc: "<b>19. Ribe Old Town</b><br>Denmark's Oldest Medieval Town." },
+                { coords: [57.7443, 10.6481], desc: "<b>20. Grenen Sandbar</b><br>Where North & Baltic Seas Meet." }
             ];
 
             locations.forEach((place) => {
@@ -165,6 +281,12 @@
                 const targetMarker = markerInstances[index];
                 map.setView(targetMarker.getLatLng(), 15, { animate: true });
                 targetMarker.openPopup();
+            }
+        }
+
+        function resetOverview() {
+            if (map) {
+                map.setView([56.15, 11.20], 7, { animate: true });
             }
         }
     </script>
